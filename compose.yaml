@@ -1,0 +1,150 @@
+name: creator-ai-chat
+
+x-app-environment: &app-environment
+  APP_NAME: ${APP_NAME:-CreatorChat Chatter}
+  APP_ENV: ${APP_ENV:-local}
+  APP_KEY: ${APP_KEY:-base64:bG9jYWwtZGVtby1rZXktbm90LWEtc2VjcmV0LTAwMDA=}
+  APP_DEBUG: ${APP_DEBUG:-false}
+  APP_URL: ${APP_URL:-http://localhost:8080}
+  LOG_CHANNEL: ${LOG_CHANNEL:-stderr}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DB_CONNECTION: pgsql
+  DB_HOST: db
+  DB_PORT: 5432
+  DB_DATABASE: ${DB_DATABASE:-chatter}
+  DB_USERNAME: ${DB_USERNAME:-chatter}
+  DB_PASSWORD: ${DB_PASSWORD:-chatter-local-only}
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
+  AI_PROVIDER: ${AI_PROVIDER:-stub}
+  AI_MODEL: ${AI_MODEL:-}
+  AI_JUDGE_MODEL: ${AI_JUDGE_MODEL:-}
+  AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-20000}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+  ANTHROPIC_JUDGE_MODEL: ${ANTHROPIC_JUDGE_MODEL:-claude-opus-5-5}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.2-sol}
+  OPENAI_JUDGE_MODEL: ${OPENAI_JUDGE_MODEL:-gpt-6.2-astra}
+  SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-localhost:8080,localhost:8081}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+  TRUSTED_COUNTRY_HEADER: ${TRUSTED_COUNTRY_HEADER:-CF-IPCountry}
+  DEMO_COUNTRY_FIXTURE: ${DEMO_COUNTRY_FIXTURE:-true}
+  AVATAR_ALLOWED_HOSTS: ${AVATAR_ALLOWED_HOSTS:-}
+
+services:
+  db:
+    image: postgres:18
+    ports:
+      # localhost only, for a local SQL client; change with DB_HOST_PORT
+      - "127.0.0.1:${DB_HOST_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-chatter}
+      POSTGRES_USER: ${DB_USERNAME:-chatter}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-chatter-local-only}
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./docker/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    image: creator-ai-chat:local
+    pull_policy: never
+    command: ["php", "artisan", "migrate", "--force", "--seed"]
+    environment: *app-environment
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: creator-ai-chat:local
+    environment: *app-environment
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  worker:
+    image: creator-ai-chat:local
+    pull_policy: never
+    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=3", "--max-time=3600"]
+    environment: *app-environment
+    healthcheck:
+      test: ["CMD-SHELL", "grep -q queue:work /proc/1/cmdline"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  api-test:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: dev
+    image: creator-ai-chat-api-test
+    profiles: ["test"]
+    working_dir: /app
+    environment:
+      <<: *app-environment
+      APP_ENV: testing
+      AI_PROVIDER: stub
+      AI_MODEL: ""
+      ANTHROPIC_API_KEY: ""
+      OPENAI_API_KEY: ""
+      LOG_CHANNEL: "null"
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      DB_DATABASE: chatter_test
+    volumes:
+      - ./backend:/app
+      - /app/vendor
+      - /dev/null:/app/.env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  eval:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: dev
+    image: creator-ai-chat-api-test
+    profiles: ["eval"]
+    working_dir: /app
+    command: ["php", "artisan", "chatter:eval"]
+    environment:
+      <<: *app-environment
+      LOG_CHANNEL: "null"
+    volumes:
+      - ./backend:/app
+      - /app/vendor
+      - /dev/null:/app/.env:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:

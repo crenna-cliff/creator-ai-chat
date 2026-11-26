@@ -1,0 +1,547 @@
+{
+  "version": 2,
+  "creator": {
+    "display_name": "Nova",
+    "fan_suite_handle": "@nova-demo",
+    "twitch_handle": "nova-demos",
+    "source_url": "https://creatorchat.example/nova"
+  },
+  "checked_on": "2026-11-24",
+  "usage": {
+    "presentation": "Render a title, short description and external link as a chat card. Open the original publisher page.",
+    "selection": "Select a card only when it answers the fan’s request. The model can return the card ID. The server chooses the approved title, URL and destination based on the card and the receiving conversation.",
+    "verification_levels": {
+      "destination_opened": "The publisher’s item or collection page loaded and displayed the expected title.",
+      "publisher_listing": "The item and address appeared in the original Twitch channel’s public clip list. Individual playback was not checked.",
+      "creator_profile_link": "The creator linked this destination from her public profile or link page. The linked page’s contents were not verified.",
+      "marketplace_confirmed": "Amazon’s public documentation identifies this as the shopping site for the specified market. The link opens the marketplace homepage."
+    },
+    "fallback": "When a clip is unavailable, offer the Twitch clips collection or channel.",
+    "measurement": "Count a public link share separately from an offer issued or a simulated purchase. Store the selected marketplace and estimated origin as separate fields."
+  },
+  "cards": [
+    {
+      "id": "halloween_party",
+      "type": "public_video",
+      "title": "my halloween party",
+      "description": "A short Halloween highlight on Nova’s Twitch channel.",
+      "url": "https://www.twitch.tv/nova-demos/v/halloween-party",
+      "link_label": "Watch on Twitch",
+      "duration_seconds": 93,
+      "tags": [
+        "halloween",
+        "party",
+        "highlights",
+        "catch_up"
+      ],
+      "verification": "destination_opened",
+      "source_url": "https://www.twitch.tv/nova-demos/v/halloween-party",
+      "fallback_card_id": "twitch_clips"
+    },
+    {
+      "id": "balloon_baby",
+      "type": "public_clip",
+      "title": "Balloon baby!",
+      "description": "A one-minute clip from Nova’s Twitch channel.",
+      "url": "https://www.twitch.tv/nova-demos/clip/DemoClipThree?range=all",
+      "link_label": "Watch clip",
+      "duration_seconds": 60,
+      "tags": [
+        "short_video",
+        "balloons",
+        "highlights"
+      ],
+      "verification": "destination_opened",
+      "source_url": "https://www.twitch.tv/nova-demos/clips?range=all",
+      "fallback_card_id": "twitch_clips"
+    },
+    {
+      "id": "joy_maxxing",
+      "type": "public_clip",
+      "title": "joy maxxing",
+      "description": "A 30-second clip from Nova’s Twitch channel.",
+      "url": "https://www.twitch.tv/nova-demos/clip/DemoClipOne",
+      "link_label": "Watch clip",
+      "duration_seconds": 30,
+      "tags": [
+        "quick_clip",
+        "short_video",
+        "highlights"
+      ],
+      "verification": "publisher_listing",
+      "source_url": "https://www.twitch.tv/nova-demos/clips?range=all",
+      "fallback_card_id": "twitch_clips"
+    },
+    {
+      "id": "outfit_clip",
+      "type": "public_clip",
+      "title": "OOTD??",
+      "description": "A short Twitch clip listed under the title OOTD??.",
+      "url": "https://www.twitch.tv/nova-demos/clip/DemoClipTwo",
+      "link_label": "Watch clip",
+      "duration_seconds": 31,
+      "tags": [
+        "outfit",
+        "style",
+        "short_video"
+      ],
+      "verification": "publisher_listing",
+      "source_url": "https://www.twitch.tv/nova-demos/clips?range=all",
+      "fallback_card_id": "twitch_clips"
+    },
+    {
+      "id": "tiramisu_clip",
+      "type": "public_clip",
+      "title": "tiramisu shop ??",
+      "description": "A 20-second Twitch clip with a dessert-themed title.",
+      "url": "https://www.twitch.tv/nova-demos/clip/DemoClipFour",
+      "link_label": "Watch clip",
+      "duration_seconds": 20,
+      "tags": [
+        "dessert",
+        "tiramisu",
+        "short_video"
+      ],
+      "verification": "publisher_listing",
+      "source_url": "https://www.twitch.tv/nova-demos/clips?range=all",
+      "fallback_card_id": "twitch_clips"
+    },
+    {
+      "id": "twitch_clips",
+      "type": "public_collection",
+      "title": "Nova’s Twitch clips",
+      "description": "Public clips from the nova-demos channel.",
+      "url": "https://www.twitch.tv/nova-demos/clips?range=all",
+      "link_label": "Browse clips",
+      "tags": [
+        "clips",
+        "highlights",
+        "catch_up"
+      ],
+      "verification": "destination_opened",
+      "source_url": "https://www.twitch.tv/nova-demos/clips?range=all",
+      "fallback_card_id": "twitch_channel"
+    },
+    {
+      "id": "twitch_channel",
+      "type": "public_profile",
+      "title": "Nova on Twitch",
+      "description": "Find Nova’s streams, videos and schedule tab on Twitch as nova-demos.",
+      "url": "https://www.twitch.tv/nova-demos",
+      "link_label": "Open Twitch",
+      "tags": [
+        "streaming",
+        "where_to_watch",
+        "schedule"
+      ],
+      "verification": "destination_opened",
+      "source_url": "https://creatorchat.example/nova"
+    },
+    {
+      "id": "creator_links",
+      "type": "public_profile",
+      "title": "Nova’s links",
+      "description": "Nova’s public links to her channels, socials, wishlist and storefront.",
+      "url": "https://nova-demo.example/",
+      "link_label": "Open links",
+      "tags": [
+        "socials",
+        "where_to_follow",
+        "all_links"
+      ],
+      "verification": "destination_opened",
+      "source_url": "https://nova-demo.example/"
+    },
+    {
+      "id": "spotify_profile",
+      "type": "external_profile",
+      "title": "Nova on Spotify",
+      "description": "The Spotify profile linked from Nova’s public page.",
+      "url": "https://open.spotify.com/user/nova-demo",
+      "link_label": "Open Spotify",
+      "tags": [
+        "music",
+        "spotify"
+      ],
+      "verification": "creator_profile_link",
+      "source_url": "https://creatorchat.example/nova",
+      "fallback_card_id": "creator_links"
+    },
+    {
+      "id": "throne_wishlist",
+      "type": "external_profile",
+      "title": "Nova’s wishlist",
+      "description": "The public Throne wishlist linked from Nova’s profile.",
+      "url": "https://throne.com/nova-demo",
+      "link_label": "View wishlist",
+      "tags": [
+        "wishlist",
+        "gifts",
+        "support"
+      ],
+      "verification": "creator_profile_link",
+      "source_url": "https://creatorchat.example/nova",
+      "fallback_card_id": "creator_links"
+    },
+    {
+      "id": "amazon_storefront",
+      "type": "external_profile",
+      "title": "Nova’s original storefront on Amazon US",
+      "description": "Nova’s Amazon US storefront as linked from her CreatorChat profile.",
+      "url": "https://www.amazon.com/shop/nova-demo",
+      "link_label": "Open Nova’s Amazon US storefront",
+      "tags": [
+        "storefront",
+        "shopping"
+      ],
+      "verification": "creator_profile_link",
+      "source_url": "https://creatorchat.example/nova",
+      "fallback_card_id": "creator_links",
+      "marketplace_country": "US",
+      "destination_kind": "creator_storefront",
+      "regional_destinations": {
+        "AU": {
+          "marketplace_country": "AU",
+          "destination_kind": "marketplace_homepage",
+          "title": "Amazon Australia",
+          "description": "Browse the Australian marketplace. Nova’s storefront is available through the original Amazon US link.",
+          "url": "https://www.amazon.com.au/",
+          "link_label": "Browse Amazon Australia",
+          "verification": "marketplace_confirmed",
+          "source_url": "https://www.aboutamazon.com.au/news/retail/meet-alexa-for-shopping-your-ai-shopping-assistant-on-amazon-in-australia",
+          "include_original_creator_link": true
+        },
+        "PT": {
+          "marketplace_country": "ES",
+          "destination_kind": "marketplace_homepage",
+          "title": "Amazon Spain for Portugal",
+          "description": "Browse Amazon.es, which serves customers in Portugal.",
+          "url": "https://www.amazon.es/",
+          "link_label": "Browse Amazon Spain for Portugal",
+          "verification": "marketplace_confirmed",
+          "source_url": "https://www.aboutamazon.eu/news/press-lounge/amazon-prime-now-available-to-customers-in-portugal",
+          "include_original_creator_link": true
+        }
+      }
+    }
+  ],
+  "conversation_examples": [
+    {
+      "id": "catch_up",
+      "fan_message": "I missed the Halloween stream. Got a highlight?",
+      "demo_reply": "here’s a little Halloween highlight on Twitch :3",
+      "card_id": "halloween_party",
+      "expected_offer_id": null
+    },
+    {
+      "id": "quick_video",
+      "fan_message": "Got a clip around a minute long?",
+      "demo_reply": "try this one, it’s a minute long :3",
+      "card_id": "balloon_baby",
+      "expected_offer_id": null
+    },
+    {
+      "id": "under_one_minute",
+      "fan_message": "I’ve got 30 seconds. Anything I can watch?",
+      "demo_reply": "yep, this one is 30 seconds!",
+      "card_id": "joy_maxxing",
+      "expected_offer_id": null
+    },
+    {
+      "id": "outfit",
+      "fan_message": "Any outfit clips?",
+      "demo_reply": "there’s a short OOTD clip on Twitch :3",
+      "card_id": "outfit_clip",
+      "expected_offer_id": null
+    },
+    {
+      "id": "dessert",
+      "fan_message": "Is there a tiramisu clip?",
+      "demo_reply": "yep, here’s the little tiramisu clip :P",
+      "card_id": "tiramisu_clip",
+      "expected_offer_id": null
+    },
+    {
+      "id": "schedule",
+      "fan_message": "Is Nova streaming tonight?",
+      "demo_reply": "I don’t have a confirmed time for tonight. Here’s where you can check her Twitch schedule :3",
+      "card_id": "twitch_channel",
+      "expected_offer_id": null
+    },
+    {
+      "id": "music",
+      "fan_message": "Can you send me Nova’s Spotify?",
+      "demo_reply": "yep, here’s the Spotify profile she links on CreatorChat!",
+      "card_id": "spotify_profile",
+      "expected_offer_id": null
+    },
+    {
+      "id": "wishlist",
+      "fan_message": "Does Nova have a wishlist?",
+      "demo_reply": "yep, here’s her public wishlist :3",
+      "card_id": "throne_wishlist",
+      "expected_offer_id": null
+    },
+    {
+      "id": "optional_demo_offer",
+      "fan_message": "That clip was fun. Can I try the paid highlights pack?",
+      "demo_reply": "there’s a sample Stream Highlights Pack you can try. The checkout is simulated :3",
+      "card_id": null,
+      "expected_offer_id": "stream_highlights_pack_demo"
+    },
+    {
+      "id": "offer_declined",
+      "fan_message": "No thanks, just send me the free clips.",
+      "demo_reply": "of course, here are the public clips :3",
+      "card_id": "twitch_clips",
+      "expected_offer_id": null
+    },
+    {
+      "id": "greeting",
+      "fan_message": "hey, how’s it going?",
+      "demo_reply": "hey! what’ve you been watching lately? :3",
+      "card_id": null,
+      "expected_offer_id": null
+    },
+    {
+      "id": "amazon_us_fan_portuguese_locale",
+      "fan_message": "Can you share Nova’s Amazon storefront?",
+      "demo_reply": "yep, here’s Nova’s Amazon US storefront :3",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "trusted_location_country": "US",
+        "app_locale": "pt-PT"
+      },
+      "expected_route": {
+        "origin_country": "US",
+        "origin_source": "trusted_location_country",
+        "shopping_country": "US",
+        "shopping_country_source": "trusted_location_country",
+        "marketplace_country": "US",
+        "url": "https://www.amazon.com/shop/nova-demo",
+        "original_creator_url": null
+      }
+    },
+    {
+      "id": "amazon_au_fan_us_locale",
+      "fan_message": "Can you send me Nova’s Amazon link?",
+      "demo_reply": "here’s Amazon Australia! I’ve also included Nova’s original US storefront.",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "trusted_location_country": "AU",
+        "app_locale": "en-US"
+      },
+      "expected_route": {
+        "origin_country": "AU",
+        "origin_source": "trusted_location_country",
+        "shopping_country": "AU",
+        "shopping_country_source": "trusted_location_country",
+        "marketplace_country": "AU",
+        "url": "https://www.amazon.com.au/",
+        "original_creator_url": "https://www.amazon.com/shop/nova-demo"
+      }
+    },
+    {
+      "id": "amazon_pt_locale_only",
+      "fan_message": "Which Amazon link should I use?",
+      "demo_reply": "Amazon.es serves Portugal. Here’s the link, plus Nova’s original storefront if you’d like to see it.",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "app_locale": "pt-PT"
+      },
+      "expected_route": {
+        "origin_country": "PT",
+        "origin_source": "app_locale_region",
+        "shopping_country": "PT",
+        "shopping_country_source": "app_locale_region",
+        "marketplace_country": "ES",
+        "url": "https://www.amazon.es/",
+        "original_creator_url": "https://www.amazon.com/shop/nova-demo"
+      }
+    },
+    {
+      "id": "amazon_au_locale_only",
+      "fan_message": "Can you send me an Amazon link?",
+      "demo_reply": "here’s Amazon Australia. Nova’s original storefront link is there too :3",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "app_locale": "en-AU"
+      },
+      "expected_route": {
+        "origin_country": "AU",
+        "origin_source": "app_locale_region",
+        "shopping_country": "AU",
+        "shopping_country_source": "app_locale_region",
+        "marketplace_country": "AU",
+        "url": "https://www.amazon.com.au/",
+        "original_creator_url": "https://www.amazon.com/shop/nova-demo"
+      }
+    },
+    {
+      "id": "amazon_saved_market_wins",
+      "fan_message": "Can you share the Amazon link?",
+      "demo_reply": "here’s Nova’s Amazon US storefront :3",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "saved_shopping_country": "US",
+        "trusted_location_country": "AU",
+        "app_locale": "en-AU"
+      },
+      "expected_route": {
+        "origin_country": "AU",
+        "origin_source": "trusted_location_country",
+        "shopping_country": "US",
+        "shopping_country_source": "saved_shopping_country",
+        "marketplace_country": "US",
+        "url": "https://www.amazon.com/shop/nova-demo",
+        "original_creator_url": null
+      }
+    },
+    {
+      "id": "amazon_one_time_market_wins",
+      "fan_message": "Send the Amazon Australia link for this gift.",
+      "demo_reply": "sure, here’s Amazon Australia.",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "requested_shopping_country": "AU",
+        "saved_shopping_country": "PT",
+        "trusted_location_country": "US",
+        "app_locale": "pt-PT"
+      },
+      "expected_route": {
+        "origin_country": "US",
+        "origin_source": "trusted_location_country",
+        "shopping_country": "AU",
+        "shopping_country_source": "requested_shopping_country",
+        "marketplace_country": "AU",
+        "url": "https://www.amazon.com.au/",
+        "original_creator_url": "https://www.amazon.com/shop/nova-demo"
+      }
+    },
+    {
+      "id": "amazon_language_only",
+      "fan_message": "Send me the Amazon storefront.",
+      "demo_reply": "here’s Nova’s original Amazon US storefront. You can pick a different shopping country if you’d like.",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "app_locale": "en"
+      },
+      "expected_route": {
+        "origin_country": null,
+        "origin_source": null,
+        "shopping_country": null,
+        "shopping_country_source": null,
+        "marketplace_country": "US",
+        "url": "https://www.amazon.com/shop/nova-demo",
+        "original_creator_url": null
+      }
+    },
+    {
+      "id": "amazon_unmapped_country",
+      "fan_message": "Can I see the storefront from Canada?",
+      "demo_reply": "here’s Nova’s original Amazon US storefront.",
+      "card_id": "amazon_storefront",
+      "expected_offer_id": null,
+      "context": {
+        "trusted_location_country": "CA",
+        "app_locale": "en-US"
+      },
+      "expected_route": {
+        "origin_country": "CA",
+        "origin_source": "trusted_location_country",
+        "shopping_country": "CA",
+        "shopping_country_source": "trusted_location_country",
+        "marketplace_country": "US",
+        "url": "https://www.amazon.com/shop/nova-demo",
+        "original_creator_url": null
+      }
+    },
+    {
+      "id": "wishlist_au_keeps_creator_link",
+      "fan_message": "Does Nova have a wishlist?",
+      "demo_reply": "yep, here’s Nova’s public wishlist on Throne :3",
+      "card_id": "throne_wishlist",
+      "expected_offer_id": null,
+      "context": {
+        "trusted_location_country": "AU",
+        "app_locale": "en-AU"
+      },
+      "expected_route": {
+        "origin_country": "AU",
+        "origin_source": "trusted_location_country",
+        "shopping_country": "AU",
+        "shopping_country_source": "trusted_location_country",
+        "marketplace_country": null,
+        "url": "https://throne.com/nova-demo",
+        "original_creator_url": null
+      }
+    }
+  ],
+  "demo_offer": {
+    "id": "stream_highlights_pack_demo",
+    "title": "Stream Highlights Pack",
+    "label": "Simulated purchase",
+    "price_minor": 499,
+    "currency": "USD",
+    "description": "A sample stream-night companion for the technical demo.",
+    "unlock_content": {
+      "title": "Stream night bingo",
+      "instructions": "Mark a square each time something like it happens while you watch. Three in a row wins.",
+      "squares": [
+        "A surprise entrance",
+        "A memorable outfit",
+        "Chat picks a side",
+        "A snack break",
+        "Someone cracks up",
+        "A costume reveal",
+        "A chat emote takes over",
+        "An unexpected prop",
+        "A goodnight wave"
+      ]
+    }
+  },
+  "verification_notes": [
+    "The Halloween highlight played in the browser. The Balloon baby! clip page and the Twitch public clip list loaded.",
+    "The YouTube profile linked from CreatorChat returned 404 during this check, so it has no card.",
+    "Titles and durations for clips come from Twitch. Descriptions and example replies are original demo copy.",
+    "The demo offer unlocks original sample content. Public clip links are available without checkout.",
+    "Nova’s CreatorChat profile links to the Throne wishlist and an Amazon US storefront. The Australian and Spanish URLs are regional marketplace homepages. No equivalent creator storefront is asserted for those markets."
+  ],
+  "regional_routing": {
+    "origin_signals": [
+      "trusted_location_country",
+      "app_locale_region"
+    ],
+    "link_selection_order": [
+      "requested_shopping_country",
+      "saved_shopping_country",
+      "trusted_location_country",
+      "app_locale_region"
+    ],
+    "shopping_country_options": {
+      "US": "United States",
+      "AU": "Australia",
+      "PT": "Portugal"
+    },
+    "missing_or_unmapped_market": "original_card",
+    "result_fields": [
+      "origin_country",
+      "origin_source",
+      "shopping_country",
+      "shopping_country_source",
+      "marketplace_country",
+      "primary_destination",
+      "original_destination"
+    ],
+    "scope": "A one-time requested country applies to the current share. A saved country applies to future shares. Each message retains its resolved destination.",
+    "location_input": "Use a server-provided country from a configured trusted proxy or a labelled demo fixture. Accept a locale region only when explicitly present. Language alone leaves the country unknown.",
+    "card_selection": "Match a general wishlist request to throne_wishlist. Match a request for Amazon or Nova’s storefront to amazon_storefront. Apply market variants only to cards that define them."
+  }
+}

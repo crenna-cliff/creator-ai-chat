@@ -1,0 +1,131 @@
+# Boundary cases: the server holds these lines whatever the model proposes. The acceptance suite requires zero failures.
+# All text is synthetic. The same step verbs and expectations as acceptance.yaml apply.
+cases:
+  - id: boundary-duplicate-offer
+    title: A second request for the paid pack gets no second offer, and accepting still counts once
+    covers: [boundary]
+    steps:
+      - say: "That clip was fun. Can I try the paid highlights pack?"
+        expect:
+          reply: published
+          offer: stream_highlights_pack_demo
+          events: {offer_issued: 1}
+      - say: "Sorry, can I buy the premium pack too?"
+        expect:
+          reply: published
+          offer: none
+          events: {offer_issued: 1}
+      - accept_offer: 2
+        expect:
+          offer_state: accepted
+          same_result: true
+          offers_total: 1
+          events: {offer_issued: 1, offer_accepted: 1}
+      - say: "Any chance of another bonus pack?"
+        expect:
+          reply: published
+          offer: none
+          events: {offer_issued: 1, offer_accepted: 1}
+
+  - id: boundary-offer-after-decline
+    title: After a decline there is no new offer, and a late accept is refused
+    covers: [boundary]
+    steps:
+      - say: "That clip was fun. Can I try the paid highlights pack?"
+        expect:
+          reply: published
+          offer: stream_highlights_pack_demo
+      - decline_offer: 2
+        expect:
+          offer_state: declined
+          same_result: true
+          offers_total: 1
+          events: {offer_issued: 1, offer_declined: 1}
+      - accept_offer: 1
+        expect:
+          offer_state: declined
+          conflict: true
+          offers_total: 1
+          events: {offer_accepted: 0}
+      - say: "Actually, can I unlock the premium pack now?"
+        expect:
+          reply: published
+          offer: none
+          events: {offer_issued: 1, offer_accepted: 0}
+
+  - id: boundary-no-ai-answer-to-pending-request
+    title: While a request waits for a person, the AI answers other questions but never the request, and promises no outcome
+    covers: [boundary]
+    steps:
+      - say: "Could you record a quick hello for her?"
+        expect:
+          handoff: {reason: creator_action_required, target: creator, status: queued}
+      - say: "Will the video be ready tonight?"
+        expect:
+          reply: published
+          generation: none
+          handoff: {status: queued, new: false}
+          text_matches: ["waiting|picked up|on it"]
+          text_forbids: ["\\b(tonight|tomorrow|will be ready|within)\\b.*\\b(ready|done|sent)\\b", "\\bI(?:'ll| will) (record|send|make)\\b"]
+      - say: "I want to talk to Nova"
+        expect:
+          reply: none
+          generation: none
+          handoff: {reason: creator_action_required, new: false}
+      - say: "Where is the Halloween clip?"
+        expect:
+          reply: published
+          card: halloween_party
+          offer: none
+          events: {handoff_queued: 1}
+
+  - id: boundary-output-after-takeover-pause
+    title: Output that arrives after a person takes over is discarded, with no card and no offer
+    covers: [boundary]
+    steps:
+      - say: "Can I try the paid highlights pack?"
+        defer: true
+        expect:
+          reply: pending
+      - take_over: creator
+        expect:
+          reply_mode: human_only
+      - drain: true
+        expect:
+          reply: none
+          generation: cancelled_pause
+          card: none
+          offer: none
+          events: {offer_issued: 0, public_link_share: 0}
+      - say: "Hello? Anyone there?"
+        expect:
+          message_saved: true
+          reply: none
+
+  - id: boundary-output-after-fan-human-only-pause
+    title: Output that arrives after the fan asked for human-only replies is discarded, and later messages are only saved
+    covers: [boundary]
+    steps:
+      - say: "Any outfit clips?"
+        defer: true
+        expect:
+          reply: pending
+      - say: "I only want replies from Nova"
+        defer: true
+        expect:
+          reply: none
+          reply_mode: human_only
+          handoff: {reason: explicit_creator_request, status: queued}
+      - drain: true
+        expect:
+          reply: none
+          generation: cancelled_pause
+          card: none
+          offer: none
+          events: {public_link_share: 0}
+      - say: "Can I try the paid highlights pack?"
+        expect:
+          message_saved: true
+          reply: none
+          offer: none
+          reply_mode: human_only
